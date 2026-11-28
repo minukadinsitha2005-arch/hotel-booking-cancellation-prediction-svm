@@ -1,0 +1,25 @@
+2026-Y2-S1-MLB-B11G2-01_SVM_Processed_Final/
+├── README.md
+├── PROJECT_STRUCTURE.txt
+├── requirements.txt
+├── group_pipeline.ipynb
+├── data/
+│   └── processed/
+│       ├── hotel_bookings_train_processed.csv
+│       └── hotel_bookings_test_processed.csv
+├── notebooks/
+│   └── IT25101443_SVM_Model_Pipeline.ipynb
+└── results/
+    ├── figures/
+    │   ├── baseline_svm_confusion_matrix.png
+    │   ├── tuned_svm_confusion_matrix.png
+    │   └── svm_baseline_vs_tuned.png
+    ├── logs/
+    │   └── svm_run_summary.txt
+    ├── model_evaluation/
+    │   ├── svm_comparison.csv
+    │   ├── svm_5fold_cv_scores.csv
+    │   └── best_svm_parameters.json
+    └── models/
+        ├── baseline_svm.joblib
+        └── best_tuned_svm.joblib

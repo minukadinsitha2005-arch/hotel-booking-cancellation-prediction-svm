@@ -1,0 +1,23 @@
+SVM RUN SUMMARY
+=================
+Training rows: 69916
+Testing rows: 17480
+Features: 258
+
+Baseline SVM
+Accuracy: 0.795309
+Precision: 0.697330
+Recall: 0.451197
+F1: 0.547890
+ROC-AUC: 0.835829
+
+Tuned SVM
+Best parameters: {'model__C': 0.1, 'model__class_weight': 'balanced'}
+Accuracy: 0.748913
+Precision: 0.529817
+Recall: 0.769199
+F1: 0.627451
+ROC-AUC: 0.837142
+
+5-fold CV F1 mean: 0.628065
+5-fold CV F1 std: 0.002349
