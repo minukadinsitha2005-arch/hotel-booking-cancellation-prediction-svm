@@ -1,51 +1,141 @@
-# Hotel Booking Cancellation Prediction — SVM Model
+# Hotel Booking Cancellation Prediction Using SVM
 
-## Student contribution
-**IT25101443 — Support Vector Machine (SVM)**
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-SVM-blue)
 
-This cleaned project uses the two processed train/test datasets supplied for the SVM modelling stage.
+## Project Overview
 
-### Datasets
-- `data/processed/hotel_bookings_train_processed.csv` — 69,916 rows
-- `data/processed/hotel_bookings_test_processed.csv` — 17,480 rows
-- 258 processed model features plus the `is_canceled` target
+This project implements a Support Vector Machine (SVM) classification model to predict hotel booking cancellations using processed historical booking data.
 
-The feature columns are already numeric and include the upstream transformed numerical features and one-hot encoded categorical features. Therefore this SVM notebook **does not repeat encoding, scaling, or train/test splitting**.
+The objective is to identify bookings that are likely to be cancelled, supporting better decision-making, reservation management, and operational planning in the hospitality industry.
 
-## Workflow
-1. Load the processed train/test files.
-2. Validate columns, target, missing values, and numeric feature types.
-3. Separate `X_train`, `y_train`, `X_test`, `y_test`.
-4. Train a baseline `LinearSVC`.
-5. Evaluate Accuracy, Precision, Recall, F1, ROC-AUC, and Confusion Matrix.
-6. Tune `C` and `class_weight` using `GridSearchCV` with F1 scoring.
-7. Evaluate the tuned SVM on the untouched supplied test set.
-8. Perform 5-fold Stratified K-Fold cross-validation.
-9. Save models, figures, parameters, and evaluation tables.
+## Project Objectives
 
-## Actual model results
+- Develop a baseline SVM classification model.
+- Optimize model performance through hyperparameter tuning.
+- Evaluate classification performance using multiple metrics.
+- Compare baseline and optimized models.
+- Validate model performance using stratified cross-validation.
 
-| Metric | Baseline SVM | Tuned SVM |
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Jupyter Notebook
+- Joblib
+
+## Dataset Information
+
+| Dataset | Records |
+|---|---:|
+| Training dataset | 69,916 |
+| Testing dataset | 17,480 |
+| Total records | 87,396 |
+| Model features | 258 |
+
+Target variable: `is_canceled`
+
+- 0 — Booking not cancelled
+- 1 — Booking cancelled
+
+The project uses previously processed numerical and one-hot encoded features.
+
+## Machine Learning Workflow
+
+1. Load processed training and testing datasets.
+2. Validate data quality and feature consistency.
+3. Separate features and target variables.
+4. Train a baseline LinearSVC model.
+5. Evaluate baseline performance.
+6. Optimize hyperparameters using GridSearchCV.
+7. Evaluate the tuned SVM model.
+8. Perform 5-fold stratified cross-validation.
+9. Export trained models, evaluation results, and visualizations.
+
+## Model Performance
+
+| Evaluation Metric | Baseline SVM | Tuned SVM |
 |---|---:|---:|
-| Accuracy | 0.7953 | 0.7489 |
-| Precision | 0.6973 | 0.5298 |
-| Recall | 0.4512 | 0.7692 |
-| F1 Score | 0.5479 | 0.6275 |
-| ROC-AUC | 0.8358 | 0.8371 |
+| Accuracy | 79.53% | 74.89% |
+| Precision | 69.73% | 52.98% |
+| Recall | 45.12% | 76.92% |
+| F1 Score | 54.79% | 62.75% |
+| ROC-AUC | 83.58% | 83.71% |
 
-**Best hyperparameters:** `{'model__C': 0.1, 'model__class_weight': 'balanced'}`  
-**5-fold CV F1:** `0.6280 ± 0.0023`
+### Best Hyperparameters
 
-### Interpretation
-The baseline SVM has higher overall accuracy and precision. The tuned SVM uses balanced class weighting and substantially improves cancellation recall and F1 score. If the business priority is to identify more actual cancellations, the tuned SVM is more useful even though raw accuracy is lower.
+- C: 0.1
+- Class weight: balanced
+- Optimization metric: F1 Score
 
-## How to run
-1. Extract the ZIP.
-2. Open a terminal in the project root and start Jupyter Notebook/Lab.
-3. Open `notebooks/IT25101443_SVM_Model_Pipeline.ipynb`.
-4. Select **Kernel → Restart Kernel and Run All Cells**.
-5. Review the baseline results, GridSearchCV best parameters, tuned results, confusion matrices, comparison table, and 5-fold CV.
+### Cross-Validation
 
-## Target
-- `0` = Not Cancelled
-- `1` = Cancelled
+5-fold stratified cross-validation F1 score: 0.6280 ± 0.0023
+
+## Results and Insights
+
+The baseline model achieved higher overall accuracy and precision. However, the optimized model significantly improved recall and F1 score.
+
+The tuned model is better suited to identifying a larger proportion of actual hotel booking cancellations, although this comes at the cost of lower precision and accuracy.
+
+## Project Visualizations
+
+### Baseline SVM Confusion Matrix
+
+![Baseline SVM](results/figures/baseline_svm_confusion_matrix.png)
+
+### Tuned SVM Confusion Matrix
+
+![Tuned SVM](results/figures/tuned_svm_confusion_matrix.png)
+
+### Model Performance Comparison
+
+![Model Comparison](results/figures/svm_baseline_vs_tuned.png)
+
+## Installation and Usage
+
+Clone the repository and navigate to the project directory.
+
+Install the required dependencies:
+
+`pip install -r requirements.txt`
+
+Start Jupyter Notebook:
+
+`jupyter notebook`
+
+Open the SVM model pipeline notebook inside the notebooks directory and run all cells.
+
+The processed training and testing datasets must be available in the data/processed directory to reproduce the results.
+
+## Skills Demonstrated
+
+- Supervised machine learning
+- Binary classification
+- Support Vector Machines
+- Model optimization
+- Hyperparameter tuning
+- Classification performance evaluation
+- Class imbalance handling
+- Cross-validation
+- Data visualization
+- Model serialization
+
+## Academic Project
+
+Year 2 — Semester 1 | Machine Learning Academic Group Project
+
+Individual contribution: Support Vector Machine (SVM) model development, optimization, and evaluation.
+
+## Author
+
+Minuka Dinsitha
+
+Cybersecurity Undergraduate | SLIIT
+
+Developed as part of an academic machine learning project.
